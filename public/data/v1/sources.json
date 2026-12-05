@@ -219,12 +219,12 @@
     "attribution": "Internal Displacement Monitoring Centre (IDMC), via UNHCR Refugee Population Statistics Database",
     "data_as_of": "2025-12-31",
     "period_type": "year-end",
-    "retrieved_at": "2026-11-24T11:59:05Z",
+    "retrieved_at": "2026-12-05T12:03:52Z",
     "coverage": {
       "year_min": 2009,
       "year_max": 2025
     },
-    "content_hash": "sha256:a43f3bef8a72fee0ef73f5348728f11c9f1ef86fb8485adfe7ddb6b8e64e71fd",
+    "content_hash": "sha256:3dbb796c94946e17bde37baa1917a1ce9739963e496478dff89652bc9d824e27",
     "status": "ok",
     "caveats": [
       "Conflict and violence IDP stock figures as reported by IDMC; disaster displacement is not included."
@@ -394,14 +394,14 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "attribution": "UNHCR Refugee Population Statistics Database",
-    "data_as_of": "2026-09-01",
+    "data_as_of": "2026-10-01",
     "period_type": "monthly",
-    "retrieved_at": "2026-11-17T11:57:33Z",
+    "retrieved_at": "2026-12-05T12:03:52Z",
     "coverage": {
       "year_min": 2026,
       "year_max": 2026
     },
-    "content_hash": "sha256:9e0c78b5aae1aa9116d9cbd362a8387612de0a1385a5a0b7125b813972bac1b7",
+    "content_hash": "sha256:2c98c100b954c8af351d7d31f5e177dd729abb9e8d69817f0ec27df6fc8e4011",
     "status": "ok",
     "caveats": [
       "Statistical estimates produced by UNHCR to predict current figures; not reported counts. Only refugees and asylum-seekers by country of asylum.",
@@ -508,12 +508,12 @@
     "attribution": "Internal Displacement Monitoring Centre (IDMC), Internal Displacement Updates",
     "data_as_of": "2026-12-03",
     "period_type": "rolling",
-    "retrieved_at": "2026-12-04T04:24:51Z",
+    "retrieved_at": "2026-12-05T12:03:52Z",
     "coverage": {
       "year_min": 2026,
       "year_max": 2026
     },
-    "content_hash": "sha256:7a75d0acc227b5b64eac394a4d461226b8dc4b55eb18d764ed811a868a5d6193",
+    "content_hash": "sha256:e0f28935e66f3a6850cd551ed41eb90e2d011ab94d9c84db517cc0e52f1c6457",
     "status": "ok",
     "caveats": [
       "Preliminary event-level estimates compiled from media and partner reports; revised figures are published in the GIDD.",
