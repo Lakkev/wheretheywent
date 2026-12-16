@@ -1,0 +1,53 @@
+# Quarterly Zenodo deposit: a new version under concept DOI 10.5281/zenodo.22087749.
+# Manual only. Runs scripts/dev/zenodo-deposit.mjs --new-version on GitHub's network, for when
+# Zenodo's firewall blocks the owner's network. Needs the repo secret ZENODO_TOKEN.
+# Publishing is PERMANENT: leave "publish" unchecked for a draft-only dry run.
+name: zenodo-deposit
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the new version (permanent). Unchecked = draft only'
+        type: boolean
+        default: false
+      notes:
+        description: 'Public change-notes file, e.g. docs/zenodo/notes-2026Q4.txt (optional)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zenodo
+  cancel-in-progress: false
+
+jobs:
+  deposit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+
+      # The script uses Node built-ins only: no npm install, so no dependency code runs next to the token.
+      - name: Deposit
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          NOTES: ${{ inputs.notes }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          ARGS="--new-version"
+          if [ "$PUBLISH" != "true" ]; then ARGS="$ARGS --dry"; fi
+          if [ -n "$NOTES" ]; then
+            [[ "$NOTES" =~ ^docs/zenodo/[A-Za-z0-9._-]+$ ]] || { echo "notes must be a file under docs/zenodo/"; exit 1; }
+            test -f "$NOTES" || { echo "notes file not found: $NOTES"; exit 1; }
+            ARGS="$ARGS --notes $NOTES"
+          fi
+          node scripts/dev/zenodo-deposit.mjs $ARGS

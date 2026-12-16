@@ -12,7 +12,10 @@ build/ETL time by a **Node 22 TypeScript pipeline** (no build step, native type 
 fetches UNHCR / IDMC / UN WPP, normalises to ISO3, validates 24 checks, and commits JSON/CSV files
 into `public/data/v1/`. The browser never calls an upstream API. Hosting is Cloudflare Pages
 (direct upload via wrangler from GitHub Actions, free). The ETL runs daily on GitHub Actions and commits **only when content
-changes**, so most days produce no commit and no deploy.
+changes**. In practice that is every day, because the live IDMC event layer changes daily (the
+commit then touches only `manifest.json` and `sources.json`; the annual figures stay put).
+GitHub starts scheduled runs hours late, so a gated backup slot at 15:17 UTC runs only when no run
+has succeeded in the previous 20 hours.
 
 ```
 GitHub Actions (03:17 UTC) ── run.ts → validate.ts → promote.ts ── git commit (if changed)

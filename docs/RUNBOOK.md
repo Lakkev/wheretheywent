@@ -12,8 +12,10 @@
 - **Where the numbers come from**: UNHCR (refugees etc.), IDMC (internal displacement), UN Population
   Division (population). We never type numbers in by hand.
 - **What runs automatically**: every day at 03:17 UTC a robot ("the ETL") on GitHub downloads the
-  latest figures, checks them (21 automatic checks), and — _only if something changed_ — commits the
-  new data files. the same workflow then builds and publishes the site within a few minutes (wrangler direct upload).
+  latest figures, checks them (24 automatic checks), and — _only if something changed_ — commits the
+  new data files. The same workflow then builds and publishes the site within a few minutes (wrangler direct upload).
+  GitHub often starts scheduled runs hours late (up to ~20 h in Dec 2026), so a backup slot at 15:17 UTC
+  runs only when no run has succeeded in the previous 20 hours.
 - **Where things live**
   - Code + data: the GitHub repository (`public/data/v1/` is the data).
   - Website hosting: Cloudflare Pages (free; the daily workflow builds and uploads — Cloudflare itself does not rebuild).
@@ -177,10 +179,14 @@ Everything below is LIVE — this section records what exists, so it can be rebu
 **Recurring operations**
 
 1. **Quarterly Zenodo deposit** (DOI archive). Concept DOI `10.5281/zenodo.22087749` always
-   resolves to the latest version. Each quarter: ensure `ZENODO_TOKEN` is in the local,
-   gitignored `.env`, then run `scripts/dev/zenodo-deposit.mjs --new-version` — the flow
-   branches off deposition 22087750 so versions chain under one concept DOI. Never create
-   a fresh deposition. Publishing is permanent.
+   resolves to the latest version. Each quarter: write a short public change note in
+   `docs/zenodo/notes-<YYYY>Q<n>.txt`, then either run
+   `node scripts/dev/zenodo-deposit.mjs --new-version --notes <file>` locally (token in the
+   gitignored `.env`), or run the **zenodo-deposit** workflow on GitHub (repo secret
+   `ZENODO_TOKEN`; first with "publish" unchecked for a draft, then checked). Use the workflow
+   when Zenodo's firewall answers "unusual traffic from your network" (happened 2026-12-16).
+   The flow branches off deposition 22087750 so versions chain under one concept DOI. Never
+   create a fresh deposition. Publishing is permanent.
 2. **Renovate** (GitHub app) for the monthly dependency PR, if enabled.
 
 **Disaster recovery (rebuild from scratch)**

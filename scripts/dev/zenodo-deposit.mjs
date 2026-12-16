@@ -6,25 +6,34 @@
  *                                                        # existing concept DOI (the only
  *                                                        # correct flow after v1)
  *   add --dry to either: upload + metadata, do NOT publish
+ *   add --notes <file> to record what changed since the previous version (public)
  *
- * Requires ZENODO_TOKEN in .env (never committed). Publishing is PERMANENT on Zenodo.
+ * Requires ZENODO_TOKEN in the environment or .env (never committed). Publishing is PERMANENT.
+ * Zenodo's firewall can block a home network ("unusual traffic", seen 2026-12-16): then run the
+ * zenodo-deposit workflow on GitHub Actions instead (repo secret ZENODO_TOKEN).
  * Concept DOI 10.5281/zenodo.22087749 always resolves to the latest version.
  */
-import { readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
-const env = Object.fromEntries(
-  readFileSync('.env', 'utf8')
-    .split(/\r?\n/)
-    .filter((l) => l.includes('='))
-    .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
-);
-const TOKEN = env.ZENODO_TOKEN;
-if (!TOKEN) throw new Error('ZENODO_TOKEN missing from .env');
+// Token: the environment first (GitHub Actions secret), else the local .env (never committed).
+const env = existsSync('.env')
+  ? Object.fromEntries(
+      readFileSync('.env', 'utf8')
+        .split(/\r?\n/)
+        .filter((l) => l.includes('='))
+        .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
+    )
+  : {};
+const TOKEN = process.env.ZENODO_TOKEN || env.ZENODO_TOKEN;
+if (!TOKEN) throw new Error('ZENODO_TOKEN missing (environment or .env)');
 const API = 'https://zenodo.org/api';
 const auth = { Authorization: `Bearer ${TOKEN}` };
 const dry = process.argv.includes('--dry');
 const newVersion = process.argv.includes('--new-version');
+/** --notes <file>: public "changes since the previous version" text for this deposit. */
+const notesArg = process.argv.indexOf('--notes');
+const notes = notesArg > 0 ? readFileSync(process.argv[notesArg + 1], 'utf8').trim() : '';
 /** v1 deposition — every later version MUST branch off this concept, never a fresh deposition. */
 const BASE_DEPOSITION = 22087750;
 
@@ -37,7 +46,7 @@ const asOf = sources.unhcr_population?.data_as_of ?? '';
 const tarName = `wheretheywent-data-${snap}.tar.gz`;
 console.log('bundling', tarName, '…');
 execSync(`tar --exclude=live -czf "${tarName}" -C public data/v1`, {
-  shell: 'bash.exe',
+  shell: process.platform === 'win32' ? 'bash.exe' : '/bin/bash',
   stdio: 'inherit',
 });
 const bytes = statSync(tarName).size;
@@ -107,6 +116,7 @@ const metadata = {
       'IDMC',
     ],
     version: snap,
+    ...(notes ? { notes } : {}),
     related_identifiers: [
       { relation: 'isSupplementTo', identifier: 'https://wheretheywent.lakkev.com' },
       { relation: 'isSupplementTo', identifier: 'https://github.com/Lakkev/wheretheywent' },
