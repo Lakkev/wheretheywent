@@ -183,8 +183,11 @@ Everything below is LIVE — this section records what exists, so it can be rebu
    `docs/zenodo/notes-<YYYY>Q<n>.txt`, then either run
    `node scripts/dev/zenodo-deposit.mjs --new-version --notes <file>` locally (token in the
    gitignored `.env`), or run the **zenodo-deposit** workflow on GitHub (repo secret
-   `ZENODO_TOKEN`; first with "publish" unchecked for a draft, then checked). Use the workflow
-   when Zenodo's firewall answers "unusual traffic from your network" (happened 2026-12-16).
+   `ZENODO_TOKEN`; first with "publish" unchecked for a draft, then checked). Both work. The
+   "unusual traffic from your network" 403 seen on 2026-12-16 was Zenodo's edge refusing Node's
+   default User-Agent (the script now sends its own), not a network ban. If the upload step
+   returns an nginx 500 (2026-12-18: every upload over ~1 MB failed, Zenodo-side), wait and
+   re-run; the unpublished draft is reused, not duplicated.
    The flow branches off deposition 22087750 so versions chain under one concept DOI. Never
    create a fresh deposition. Publishing is permanent.
 2. **Renovate** (GitHub app) for the monthly dependency PR, if enabled.

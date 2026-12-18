@@ -1,6 +1,6 @@
 # Quarterly Zenodo deposit: a new version under concept DOI 10.5281/zenodo.22087749.
-# Manual only. Runs scripts/dev/zenodo-deposit.mjs --new-version on GitHub's network, for when
-# Zenodo's firewall blocks the owner's network. Needs the repo secret ZENODO_TOKEN.
+# Manual only. Runs scripts/dev/zenodo-deposit.mjs --new-version on GitHub's runners, so the
+# quarterly deposit does not depend on the owner's machine. Needs the repo secret ZENODO_TOKEN.
 # Publishing is PERMANENT: leave "publish" unchecked for a draft-only dry run.
 name: zenodo-deposit
 

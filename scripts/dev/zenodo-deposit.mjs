@@ -9,8 +9,11 @@
  *   add --notes <file> to record what changed since the previous version (public)
  *
  * Requires ZENODO_TOKEN in the environment or .env (never committed). Publishing is PERMANENT.
- * Zenodo's firewall can block a home network ("unusual traffic", seen 2026-12-16): then run the
- * zenodo-deposit workflow on GitHub Actions instead (repo secret ZENODO_TOKEN).
+ * Zenodo edge quirks (seen 2026-12): Node's default User-Agent gets a 403 "unusual traffic" page,
+ * so every request carries a descriptive User-Agent. On 2026-12-18 every upload over ~1 MB got an
+ * nginx 500 (Zenodo-side; chunked and multipart uploads did not help) — if so, retry later.
+ * Re-running is safe: an existing unpublished new-version draft is reused, never duplicated.
+ * The zenodo-deposit workflow runs this on GitHub Actions (repo secret ZENODO_TOKEN).
  * Concept DOI 10.5281/zenodo.22087749 always resolves to the latest version.
  */
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -76,10 +79,20 @@ async function api(path, opts = {}) {
 let dep;
 if (newVersion) {
   // Zenodo "new version" flow: draft inherits the old files — drop them, then upload ours.
-  const nv = await api(`/deposit/depositions/${BASE_DEPOSITION}/actions/newversion`, {
-    method: 'POST',
-  });
-  const draftId = nv.links.latest_draft.split('/').pop();
+  // An unpublished draft from an earlier (failed) run is reused rather than duplicated.
+  const base = await api(`/deposit/depositions/${BASE_DEPOSITION}`);
+  const drafts = await api('/deposit/depositions?status=draft&size=100');
+  const existing = drafts.find((d) => String(d.conceptrecid) === String(base.conceptrecid) && !d.submitted);
+  let draftId;
+  if (existing) {
+    draftId = existing.id;
+    console.log('reusing unpublished draft:', draftId);
+  } else {
+    const nv = await api(`/deposit/depositions/${BASE_DEPOSITION}/actions/newversion`, {
+      method: 'POST',
+    });
+    draftId = nv.links.latest_draft.split('/').pop();
+  }
   dep = await api(`/deposit/depositions/${draftId}`);
   console.log('new-version draft:', dep.id, '(concept of', BASE_DEPOSITION + ')');
   for (const f of dep.files ?? []) {
@@ -91,14 +104,20 @@ if (newVersion) {
   console.log('deposition created:', dep.id);
 }
 
-// upload via the files bucket (streaming PUT)
+// upload via the files bucket (Content-Length PUT, the path proven in 2026-08)
 const bucket = dep.links.bucket;
 const put = await fetch(`${bucket}/${tarName}`, {
   method: 'PUT',
-  headers: auth,
+  headers: { ...auth, 'Content-Type': 'application/octet-stream' },
   body: readFileSync(tarName),
 });
-if (!put.ok) throw new Error(`upload → ${put.status}: ${await put.text()}`);
+if (!put.ok) {
+  const t = (await put.text()).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  throw new Error(
+    `upload → ${put.status}: ${t.slice(0, 200)}` +
+      (put.status === 500 ? ' — Zenodo-side; the unpublished draft is kept and reused on re-run' : ''),
+  );
+}
 console.log('uploaded.');
 
 const metadata = {
