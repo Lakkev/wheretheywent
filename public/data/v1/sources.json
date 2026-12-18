@@ -363,12 +363,12 @@
     "attribution": "UNHCR Refugee Population Statistics Database",
     "data_as_of": "2025-12-31",
     "period_type": "annual",
-    "retrieved_at": "2026-11-24T11:59:05Z",
+    "retrieved_at": "2026-12-18T01:36:01Z",
     "coverage": {
       "year_min": 1951,
       "year_max": 2025
     },
-    "content_hash": "sha256:8b13168167b33c4c84f5e6f7f7fd1d5e6dd5af1ac2ba74a4624a0a3a239c3ec3",
+    "content_hash": "sha256:c275b1f9cdf7ece8bc5312fba6f280d0f2e5927ff0664b61f373f8b4bac8e89d",
     "status": "ok",
     "caveats": [],
     "caveats_zh": [],
@@ -394,14 +394,14 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "attribution": "UNHCR Refugee Population Statistics Database",
-    "data_as_of": "2026-10-01",
+    "data_as_of": "2026-11-01",
     "period_type": "monthly",
-    "retrieved_at": "2026-12-05T12:03:52Z",
+    "retrieved_at": "2026-12-18T01:36:01Z",
     "coverage": {
       "year_min": 2026,
       "year_max": 2026
     },
-    "content_hash": "sha256:2c98c100b954c8af351d7d31f5e177dd729abb9e8d69817f0ec27df6fc8e4011",
+    "content_hash": "sha256:2fab182ca017d2d03fa468eb76cb4a1669266ef242aa9e1200543015583413b8",
     "status": "ok",
     "caveats": [
       "Statistical estimates produced by UNHCR to predict current figures; not reported counts. Only refugees and asylum-seekers by country of asylum.",
@@ -508,12 +508,12 @@
     "attribution": "Internal Displacement Monitoring Centre (IDMC), Internal Displacement Updates",
     "data_as_of": "2026-12-15",
     "period_type": "rolling",
-    "retrieved_at": "2026-12-17T09:57:21Z",
+    "retrieved_at": "2026-12-18T01:36:01Z",
     "coverage": {
       "year_min": 2026,
       "year_max": 2026
     },
-    "content_hash": "sha256:7f4acc26e92369ca26a8dbe169f020e06908d41ce04da7411cfa43b31f8d7cd0",
+    "content_hash": "sha256:d647f99a1655bdb4af6996944f0d942d460f8eb2f20ffdc2745b249424d899ad",
     "status": "ok",
     "caveats": [
       "Preliminary event-level estimates compiled from media and partner reports; revised figures are published in the GIDD.",
