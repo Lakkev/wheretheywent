@@ -57,9 +57,15 @@ async function api(path, opts = {}) {
     ...opts,
     headers: { ...auth, 'Content-Type': 'application/json', ...(opts.headers ?? {}) },
   });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`${path} → ${res.status}: ${JSON.stringify(body).slice(0, 400)}`);
-  return body;
+  const text = await res.text();
+  let body;
+  try { body = text ? JSON.parse(text) : {}; } catch { body = null; }
+  if (!res.ok) {
+    // Non-JSON 403s are Zenodo's network firewall ("unusual traffic"), not a token problem.
+    const detail = body ? JSON.stringify(body) : `non-JSON: ${text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`;
+    throw new Error(`${path} → ${res.status}: ${detail.slice(0, 400)}`);
+  }
+  return body ?? {};
 }
 
 let dep;
