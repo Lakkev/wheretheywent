@@ -28,7 +28,12 @@ const env = existsSync('.env')
 const TOKEN = process.env.ZENODO_TOKEN || env.ZENODO_TOKEN;
 if (!TOKEN) throw new Error('ZENODO_TOKEN missing (environment or .env)');
 const API = 'https://zenodo.org/api';
-const auth = { Authorization: `Bearer ${TOKEN}` };
+// Zenodo's edge firewall answers Node's default User-Agent with a 403 "unusual traffic"
+// page (seen 2026-12); a descriptive User-Agent is required on every request.
+const auth = {
+  Authorization: `Bearer ${TOKEN}`,
+  'User-Agent': 'WhereTheyWent-archiver/1.0 (+https://wheretheywent.lakkev.com)',
+};
 const dry = process.argv.includes('--dry');
 const newVersion = process.argv.includes('--new-version');
 /** --notes <file>: public "changes since the previous version" text for this deposit. */
