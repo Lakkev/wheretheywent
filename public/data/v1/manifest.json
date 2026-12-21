@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "snapshot_id": "41066632",
-  "git_commit": "70eb3b4",
-  "generated_at": "2026-12-20T09:29:36Z",
+  "snapshot_id": "2731b868",
+  "git_commit": "eca1b8b",
+  "generated_at": "2026-12-21T10:44:34Z",
   "year_min": 1951,
   "year_max": 2025,
   "stock_files": [
@@ -1095,7 +1095,7 @@
       "bytes": 25774
     },
     "sources.json": {
-      "sha256": "5ad036bd3b19fa123e06e1c1555164304d3d2b5d5d36829f309ff2a34a527cfb",
+      "sha256": "7b6305850c5eb557fb5f32abce8cdc95d3f2a6aefc8c782610d072c10d26a251",
       "bytes": 29976
     },
     "stock/1951-2014.json": {
