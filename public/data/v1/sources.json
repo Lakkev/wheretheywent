@@ -506,14 +506,14 @@
       "url": "https://creativecommons.org/licenses/by/3.0/igo/"
     },
     "attribution": "Internal Displacement Monitoring Centre (IDMC), Internal Displacement Updates",
-    "data_as_of": "2026-12-26",
+    "data_as_of": "2026-12-28",
     "period_type": "rolling",
-    "retrieved_at": "2026-12-29T11:09:19Z",
+    "retrieved_at": "2026-12-30T10:51:11Z",
     "coverage": {
       "year_min": 2026,
       "year_max": 2026
     },
-    "content_hash": "sha256:b15ee14555968f829870cac56f834ae378c4f4912ae8df12f9616f3f4a10a737",
+    "content_hash": "sha256:a3b78a5d9c67559edb7e21e33f34e44d5a00a07fe006c0be59422998dc36481b",
     "status": "ok",
     "caveats": [
       "Preliminary event-level estimates compiled from media and partner reports; revised figures are published in the GIDD.",
